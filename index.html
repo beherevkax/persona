@@ -16,6 +16,8 @@
       --line: #ccd2ca;
       --accent: #d85735;
       --accent-soft: #f0c9b9;
+      --accent-ink: #b03f21;
+      --accent-deep: #8a2f14;
       --font-display: Georgia, "Times New Roman", serif;
       --font-body: "Segoe UI", Arial, sans-serif;
     }
@@ -42,7 +44,7 @@
       padding-inline: max(24px, env(safe-area-inset-left, 0px));
     }
     .eyebrow {
-      color: var(--accent);
+      color: var(--accent-ink);
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.17em;
@@ -108,7 +110,7 @@
       letter-spacing: 0.025em;
       text-decoration: none;
     }
-    .brand span { color: var(--accent); }
+    .brand span { color: var(--accent-ink); }
     .nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
     .nav a {
       font-size: 0.76rem;
@@ -215,7 +217,6 @@
       position: absolute;
       inset: 0;
       animation: claude-travel 5.8s linear infinite;
-      will-change: transform;
     }
     .claude-runner__sprite {
       position: absolute;
@@ -272,6 +273,14 @@
       to { transform: rotate(30deg); }
     }
 
+    .claude-runner::before,
+    .claude-runner__mover,
+    .claude-runner__sprite,
+    .claude-runner__shadow,
+    .claude-runner__limb { animation-play-state: var(--runner-state, running); }
+    .claude-runner.is-paused { --runner-state: paused; }
+    .claude-runner.is-running .claude-runner__mover { will-change: transform; }
+
     .quick-facts { border-block: 1px solid var(--line); }
     .quick-facts__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .quick-fact { padding: 28px clamp(18px, 3vw, 38px); }
@@ -303,10 +312,11 @@
     .profile-card { padding: 30px; border-top: 3px solid var(--accent); background: var(--surface); }
     .profile-card h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 400; }
     .profile-card p { margin-top: 14px; color: var(--muted); font-size: 0.94rem; }
-    .profile-card .text-link { margin-top: 22px; color: var(--accent); }
+    .profile-card .text-link { margin-top: 22px; color: var(--accent-ink); }
 
     .work { background: var(--ink); color: var(--surface); }
     .work .section-intro { color: #c8d3ce; }
+    .work .eyebrow { color: var(--accent-soft); }
     .work-list { margin-top: 54px; border-top: 1px solid rgb(255 255 255 / 28%); }
     .work-item {
       display: grid;
@@ -331,7 +341,7 @@
       background: var(--line);
     }
     .skill-card { padding: clamp(26px, 4vw, 42px); background: var(--surface); }
-    .skill-card__number { color: var(--accent); font-family: var(--font-display); font-size: 0.9rem; }
+    .skill-card__number { color: var(--accent-ink); font-family: var(--font-display); font-size: 0.9rem; }
     .skill-card h3 { margin-top: 18px; font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 400; line-height: 1.25; }
     .skill-card p:last-child { margin-top: 18px; color: var(--muted); font-size: 0.94rem; }
 
@@ -345,6 +355,7 @@
       background: var(--accent-soft);
     }
     .contact .section-title { max-width: 720px; }
+    .contact .eyebrow { color: var(--accent-deep); }
     .contact__box p:last-child { max-width: 550px; margin-top: 22px; color: #4f5e57; }
     .contact__action { padding-bottom: 5px; }
 
@@ -403,6 +414,7 @@
       .claude-runner__shadow,
       .claude-runner__limb { animation: none; }
       .claude-runner__mover { transform: translateX(calc(50% - 39px)); }
+      .claude-runner.is-running .claude-runner__mover { will-change: auto; }
     }
   </style>
 </head>
@@ -592,5 +604,17 @@
       <p>Минск, Беларусь · <a href="https://www.linkedin.com/in/pavel-buglak/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const runner = document.querySelector(".claude-runner");
+      if (!runner || !("IntersectionObserver" in window)) return;
+      new IntersectionObserver((entries) => {
+        const visible = entries[0].isIntersecting;
+        runner.classList.toggle("is-paused", !visible);
+        runner.classList.toggle("is-running", visible);
+      }, { rootMargin: "80px" }).observe(runner);
+    })();
+  </script>
 </body>
 </html>

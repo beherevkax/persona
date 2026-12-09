@@ -2,3 +2,6 @@
 scrollcraft/**/node_modules/
 scrollcraft/builds/*/lab/
 .superpowers/
+
+# Приватные заметки: репозиторий публичный, этот файл никогда не коммитим
+profile.md

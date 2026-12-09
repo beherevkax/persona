@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Павел Буглак · POS QA и EMV</title>
+<meta name="description" content="Павел Буглак: ведущий инженер из Минска. Тестирование терминального ПО, сертификация платёжных решений (EMV, M-TIP, ADVT, ПС МИР) и прикладной GenAI.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23183b35'/></svg>">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  /* Бренд: шесть цветов и два шрифта. Сериф здесь честный: работа
+     редакционно-журнальная, и это лицо существующего сайта. */
+  :root {
+    --sc-canvas:     #f4f1ea;
+    --sc-surface:    #fffdf8;
+    --sc-ink:        #183b35;
+    --sc-ink-soft:   #4f5e57;
+    --sc-accent:     #d85735;
+    --sc-accent-ink: #2c130a;
+    --sc-font-display: Georgia, "Times New Roman", serif;
+    --sc-font-text:    "Segoe UI", system-ui, sans-serif;
+    --sc-font-mono:    "Consolas", ui-monospace, monospace;
+    --sc-shadow-color: 165 22% 14%;
+  }
+
+  /* ------------------------------ Титул ---------------------------------- */
+  .pb-title { min-height: calc(100svh - 44px); display: flex; flex-direction: column; justify-content: center; }
+  .pb-title h1 { font-size: var(--sc-t-4xl); }
+  .pb-title .pb-place { margin-top: var(--sc-6); color: var(--sc-ink-soft); font-size: var(--sc-t-sm); letter-spacing: var(--sc-track-wide); text-transform: uppercase; font-family: var(--sc-font-mono); }
+
+  /* --------------------------- Глава: Контур ------------------------------ */
+  .pb-chapter-ground-a { background: #ece7da; }
+  .pb-contour-grid {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: minmax(0, 54%) minmax(0, 46%);
+    gap: var(--sc-gutter);
+    padding: clamp(4rem, 7vh, 6rem) var(--sc-gutter) calc(44px + 3rem);
+  }
+  .pb-contour-copy { display: flex; flex-direction: column; justify-content: center; gap: var(--sc-4); max-width: 34rem; }
+  .pb-contour-copy .sc-display { font-size: var(--sc-t-3xl); }
+  .pb-contour-copy .pb-protocol { font-size: var(--sc-t-lg); line-height: 1.4; color: var(--sc-ink); max-width: 30ch; text-wrap: balance; }
+  .pb-contour-copy .pb-protocol em { font-style: normal; color: var(--sc-accent); }
+  .pb-media { position: relative; overflow: clip; align-self: center; height: min(64svh, 40rem); }
+  .pb-media img { width: 100%; height: 100%; object-fit: cover; }
+  .pb-media figcaption {
+    position: absolute; inset-inline: 0; bottom: 0;
+    padding: var(--sc-2) var(--sc-3) var(--sc-3);
+    background: linear-gradient(to top, color-mix(in oklab, #183b35 82%, transparent), transparent);
+    color: #f4f1ea; font-size: var(--sc-t-xs); letter-spacing: var(--sc-track-normal);
+  }
+  .pb-media--flat figcaption { position: static; background: none; color: var(--sc-ink-soft); padding: var(--sc-2) 0 0; }
+
+  /* --------------------------- Глава: Опыт -------------------------------- */
+  .pb-after-pin { padding-top: calc(var(--sc-section) * 0.35); }
+  .pb-split { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--sc-gutter); align-items: start; }
+  .pb-cv { display: grid; gap: var(--sc-7); }
+  .pb-cv h3 { font-family: var(--font-display, var(--sc-font-display)); font-size: var(--sc-t-xl); margin: var(--sc-2) 0 0; }
+  .pb-cv p { margin: var(--sc-2) 0 0; }
+  .pb-cv .sc-label { display: block; color: var(--sc-accent); }
+  .pb-gold { height: min(44svh, 30rem); }
+
+  /* --------------------------- Глава: GenAI ------------------------------- */
+  .pb-chapter-ground-b { background: #e7ece5; }
+  .pb-genai-fig { height: min(56svh, 34rem); }
+  .pb-genai-lede { font-size: var(--sc-t-xl); line-height: 1.35; max-width: 26ch; }
+
+  /* --------------------------- Глава: Инструменты -------------------------- */
+  .pb-spec { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: var(--sc-gutter); align-items: start; }
+  .pb-spec h3 { font-family: var(--sc-font-mono); font-size: var(--sc-t-sm); letter-spacing: var(--sc-track-wide); text-transform: uppercase; color: var(--sc-accent); margin: 0 0 var(--sc-3); }
+  .pb-spec p { font-size: var(--sc-t-sm); line-height: 1.7; }
+  .pb-money { height: min(38svh, 26rem); }
+
+  /* ------------------------------ Колофон --------------------------------- */
+  .pb-colo { --sc-ink: #f4f1ea; --sc-ink-soft: #b7c4bc; --sc-accent: #ff8a63; color: var(--sc-ink); background: #183b35; }
+  .pb-colo-inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--sc-4); padding: 0 var(--sc-gutter) calc(44px + 1rem); }
+  .pb-colo h2 { font-size: var(--sc-t-2xl); max-width: 24ch; }
+  .pb-colo .pb-cta { font-size: var(--sc-t-lg); color: var(--sc-accent); text-decoration-thickness: 2px; text-underline-offset: 0.28em; width: fit-content; }
+  .pb-colo .pb-fine { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); max-width: 68ch; }
+  .pb-colo .pb-fine a { color: inherit; }
+
+  /* ------------------------- Бегун-плейхед (фирменный ход) ----------------- */
+  .pb-trace {
+    position: fixed; inset: auto 0 0 0; height: 44px; z-index: var(--sc-z-chrome);
+    display: block; background: var(--sc-canvas);
+    border-top: 1px solid var(--sc-hairline-strong);
+    font-family: var(--sc-font-mono);
+  }
+  .pb-trace__line { position: absolute; left: 14px; right: 14px; top: 30px; height: 1px; background: color-mix(in oklab, var(--sc-ink) 26%, transparent); }
+  .pb-trace__node {
+    position: absolute; bottom: 11px; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    text-decoration: none; color: var(--sc-ink-soft);
+  }
+  .pb-trace__dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    border: 1.5px solid var(--sc-ink-soft); background: var(--sc-canvas);
+    display: grid; place-items: center; transition: background-color 160ms var(--sc-ease-out), border-color 160ms var(--sc-ease-out);
+  }
+  .pb-trace__dot::after { content: ""; font-size: 9px; line-height: 1; color: #f4f1ea; }
+  .pb-trace__node.is-passed .pb-trace__dot { background: var(--sc-ink); border-color: var(--sc-ink); }
+  .pb-trace__node.is-passed .pb-trace__dot::after { content: "\2713"; }
+  .pb-trace__tag { font-size: 0.58rem; letter-spacing: 0.09em; text-transform: uppercase; transition: color 160ms var(--sc-ease-out); }
+  .pb-trace__node.is-active .pb-trace__tag { color: var(--sc-ink); }
+  .pb-trace__node.is-active .pb-trace__dot { border-color: var(--sc-accent); }
+  .pb-trace__runner { position: absolute; left: 14px; bottom: 13px; width: 34px; height: 38px; will-change: transform; }
+  .pb-limb { transform-box: view-box; transform-origin: 0 0; animation-duration: var(--pb-cadence, 320ms); animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-play-state: paused; }
+  .pb-trace.is-running .pb-limb { animation-play-state: running; }
+  .pb-arm--back { animation-name: pb-arm; animation-direction: alternate; }
+  .pb-arm--front { animation-name: pb-arm; animation-direction: alternate-reverse; }
+  .pb-leg--back { animation-name: pb-leg; animation-direction: alternate-reverse; }
+  .pb-leg--front { animation-name: pb-leg; animation-direction: alternate; }
+  @keyframes pb-arm { from { transform: rotate(-34deg); } to { transform: rotate(34deg); } }
+  @keyframes pb-leg { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+  @media (prefers-reduced-motion: reduce) { .pb-trace .pb-limb { animation: none; } }
+
+  /* -------------------------------- Мобайл ---------------------------------- */
+  @media (max-width: 860px) {
+    .pb-title { min-height: calc(100svh - 38px); }
+    .pb-trace { height: 38px; }
+    .pb-trace__line { top: 26px; }
+    .pb-trace__node { bottom: 8px; }
+    .pb-trace__tag { display: none; }
+    .pb-trace__runner { width: 27px; height: 30px; bottom: 12px; }
+    .pb-contour-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; padding-bottom: calc(38px + 1.5rem); gap: var(--sc-4); }
+    .pb-contour-copy { justify-content: start; max-width: none; }
+    .pb-contour-copy .sc-display { font-size: var(--sc-t-2xl); }
+    .pb-contour-copy .pb-protocol { font-size: var(--sc-t-base); max-width: none; }
+    .pb-media { height: 30svh; align-self: end; }
+    .pb-media figcaption { display: none; }
+    .pb-split, .pb-spec { grid-template-columns: 1fr; }
+    .pb-gold { height: 34svh; }
+    .pb-genai-fig { height: 44svh; }
+    .pb-money { height: 34svh; }
+    .pb-colo-inner { padding-bottom: calc(38px + 1rem); }
+  }
+</style>
+</head>
+<body>
+
+<div class="sc-grain" aria-hidden="true"></div>
+
+<nav class="pb-trace" aria-label="Главы страницы">
+  <div class="pb-trace__line" aria-hidden="true"></div>
+  <a class="pb-trace__node" href="#contour"><span class="pb-trace__dot" aria-hidden="true"></span><span class="pb-trace__tag">Контур</span></a>
+  <a class="pb-trace__node" href="#experience"><span class="pb-trace__dot" aria-hidden="true"></span><span class="pb-trace__tag">Опыт</span></a>
+  <a class="pb-trace__node" href="#genai"><span class="pb-trace__dot" aria-hidden="true"></span><span class="pb-trace__tag">GenAI</span></a>
+  <a class="pb-trace__node" href="#stack"><span class="pb-trace__dot" aria-hidden="true"></span><span class="pb-trace__tag">Стек</span></a>
+  <a class="pb-trace__node" href="#colophon"><span class="pb-trace__dot" aria-hidden="true"></span><span class="pb-trace__tag">Контакт</span></a>
+  <svg class="pb-trace__runner" viewBox="0 0 100 110" focusable="false" aria-hidden="true">
+    <g transform="translate(42 45)"><g class="pb-limb pb-arm--back"><path d="M0 0 -14 13 -4 27" fill="none" stroke="#4f5e57" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <g transform="translate(47 70)"><g class="pb-limb pb-leg--back"><path d="M0 0 -13 18 -5 34 -19 34" fill="none" stroke="#4f5e57" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <rect x="49" y="32" width="10" height="12" rx="4" fill="#f4f1ea"/>
+    <rect x="36" y="37" width="34" height="37" rx="14" fill="#d85735"/>
+    <circle cx="53" cy="21" r="17" fill="#f4f1ea"/>
+    <circle cx="58" cy="19" r="1.6" fill="#183b35"/>
+    <circle cx="66" cy="19" r="1.6" fill="#183b35"/>
+    <path d="M58 26Q62 30 67 26" fill="none" stroke="#183b35" stroke-width="1.8" stroke-linecap="round"/>
+    <g transform="translate(58 70)"><g class="pb-limb pb-leg--front"><path d="M0 0 14 17 7 34 23 34" fill="none" stroke="#f4f1ea" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <g transform="translate(64 45)"><g class="pb-limb pb-arm--front"><path d="M0 0 14 13 4 27" fill="none" stroke="#f4f1ea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  </svg>
+</nav>
+
+<main id="top">
+
+  <!-- Титул -->
+  <section class="sc-section pb-title" aria-labelledby="pb-name">
+    <div class="sc-wrap sc-stack" data-sc-in data-sc-stagger="70">
+      <h1 class="sc-display sc-display--xl" id="pb-name">Павел Буглак</h1>
+      <p class="sc-lede">Ведущий инженер из Минска. Тестирую терминальное ПО и сертифицирую платёжные решения: EMV, POS-терминалы, M-TIP, ADVT. Отдельное направление: GenAI и LLM.</p>
+      <p class="pb-place">Минск, Беларусь</p>
+    </div>
+  </section>
+
+  <!-- Глава 1 · Платёжный контур (пик) -->
+  <section id="contour" data-sc-act="pin" data-sc-span="3.2" class="pb-chapter-ground-a" aria-labelledby="pb-contour-title">
+    <div data-sc-stage>
+      <div class="pb-contour-grid">
+        <div class="pb-contour-copy">
+          <h2 class="sc-display" id="pb-contour-title" data-sc-kinetic="lines" data-sc-cue="0 0.55 0 0.18">Платёжный контур</h2>
+          <p class="pb-protocol" data-sc-cue="0.14 0.42">EMV L2 и L3. Mastercard M-TIP и PayPass.</p>
+          <p class="pb-protocol" data-sc-cue="0.34 0.62">Visa ADVT, CDET и qVSDC. ПС МИР, UnionPay.</p>
+          <p class="pb-protocol" data-sc-cue="0.54 1">Tap to Phone и SoftPOS. <em>Каждое решение доказывает себя на терминале.</em></p>
+        </div>
+        <figure class="pb-media" data-sc-parallax="-0.9">
+          <img src="assets/vault.jpg" alt="Массивная круглая дверь банковского хранилища в стене из кирпича">
+          <figcaption>Хранилище Birmingham Municipal Bank. Фото: ell Brown, CC BY-SA 2.0.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Глава 2 · Опыт -->
+  <section id="experience" class="sc-section sc-wrap pb-after-pin" data-sc-act="flow" aria-labelledby="pb-exp-title">
+    <div class="pb-split">
+      <div class="sc-stack" data-sc-in data-sc-stagger="60">
+        <h2 class="sc-display sc-display--md" id="pb-exp-title">Опыт и образование</h2>
+        <div class="pb-cv">
+          <article>
+            <span class="sc-label">Февраль 2016 · настоящее время</span>
+            <h3>Банковский процессинговый центр</h3>
+            <p class="sc-body">Ведущий инженер. Тестирование терминального ПО и сертификация платёжных решений.</p>
+          </article>
+          <article>
+            <span class="sc-label">Март 2014 · февраль 2015</span>
+            <h3>EPAM Systems</h3>
+            <p class="sc-body">Test Automation Engineer. Минск, работа в офисе.</p>
+          </article>
+          <article>
+            <span class="sc-label">Сентябрь 2010 · сентябрь 2015</span>
+            <h3>БГУИР</h3>
+            <p class="sc-body">Бакалавр, Informatics.</p>
+          </article>
+        </div>
+      </div>
+      <figure class="pb-media pb-media--flat pb-gold" data-sc-in>
+        <img src="assets/gold.jpg" alt="Гора золотых слитков и монет">
+        <figcaption>Золотой запас. Фото: TORLEY, CC BY-SA 2.0.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Глава 3 · GenAI: смена состояния -->
+  <section id="genai" class="sc-section pb-chapter-ground-b" data-sc-act="flow" aria-labelledby="pb-genai-title">
+    <div class="sc-wrap pb-split">
+      <div class="sc-stack" data-sc-in data-sc-stagger="70">
+        <h2 class="sc-display sc-display--md" id="pb-genai-title">GenAI и LLM</h2>
+        <p class="pb-genai-lede">Второе направление: прикладные решения на больших языковых моделях.</p>
+        <p class="sc-body">RAG с векторными базами, AI-агенты с вызовом функций и MCP, локальный запуск моделей через Ollama и AnythingLLM. Claude, OpenAI и Gemini, открытые Llama и Qwen.</p>
+      </div>
+      <figure class="pb-media pb-media--flat pb-genai-fig" data-sc-reveal="up" data-sc-reveal-at="0.14 0.52">
+        <img src="assets/tophat.jpg" alt="Винтажная гравюра: человек с цилиндром вместо головы">
+        <figcaption>Гравюра XIX века. Rawpixel, CC0.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Глава 4 · Инструменты -->
+  <section id="stack" class="sc-section sc-wrap" data-sc-act="flow" aria-labelledby="pb-stack-title">
+    <div class="pb-spec">
+      <div class="sc-stack" data-sc-in data-sc-stagger="70">
+        <h2 class="sc-display sc-display--md" id="pb-stack-title">Инструменты</h2>
+        <div>
+          <h3>Терминалы и процессинг</h3>
+          <p class="sc-body">Ingenico (Telium 2, Tetra), Verifone, PAX, Castles, Newland. OpenWay, SmartVista, Tieto, Testo. Управление ключами: TMK, TPK, TAK (MK/SK).</p>
+        </div>
+        <div>
+          <h3>Стек и автоматизация</h3>
+          <p class="sc-body">Python, Java, C#, C и C++, SQL, Git, Linux. Telegram Bot API, парсинг данных, автоматизация процессов через Make и n8n.</p>
+        </div>
+      </div>
+      <figure class="pb-media pb-media--flat pb-money" data-sc-in>
+        <img src="assets/money.jpg" alt="Стопки стодолларовых банкнот крупным планом">
+        <figcaption>100-долларовые банкноты. Фото: Philip Taylor PT, CC BY-SA 2.0.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Колофон -->
+  <section id="colophon" data-sc-act="pin" data-sc-span="1.2" aria-labelledby="pb-colo-title">
+    <div data-sc-stage class="pb-colo">
+      <div class="pb-colo-inner">
+        <h2 class="sc-display" id="pb-colo-title" data-sc-cue="0.04">Обсудим сертификацию, терминалы или GenAI.</h2>
+        <a class="pb-cta" href="https://www.linkedin.com/in/pavel-buglak/" target="_blank" rel="noopener noreferrer" data-sc-cue="0.12" data-sc-rise="0">Написать в LinkedIn</a>
+        <p class="pb-fine" data-sc-cue="0.2">Павел Буглак, Минск. Фотографии: ell Brown, TORLEY, Philip Taylor PT (CC BY-SA 2.0), Rawpixel (CC0). Сборка страницы: scrollcraft.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+ScrollCraft.mount(document.body);
+</script>
+<script>
+/* Фирменный ход: бегун-плейхед. Позиция = прогресс скролла, каденция ног =
+   скорость скролла, узлы глав штампуются как пройденные. Движок не тронут. */
+(() => {
+  const trace = document.querySelector(".pb-trace");
+  if (!trace) return;
+  const runner = trace.querySelector(".pb-trace__runner");
+  const nodes = Array.from(trace.querySelectorAll(".pb-trace__node"));
+  const targets = nodes.map((a) => document.querySelector(a.getAttribute("href")));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PAD = 14;
+
+  let maxScroll = 1;
+  let runnerW = 34;
+
+  function runnerWidth() {
+    const t = runner.style.transform;
+    runner.style.transform = "none";
+    const w = runner.getBoundingClientRect().width;
+    runner.style.transform = t;
+    return w || (innerWidth <= 860 ? 27 : 34);
+  }
+
+  function layout() {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    runnerW = runnerWidth();
+    nodes.forEach((n, i) => {
+      const el = targets[i];
+      const frac = el ? Math.min(1, el.offsetTop / maxScroll) : 0;
+      n.style.left = (frac * 100).toFixed(2) + "%";
+    });
+  }
+
+  let lastY = scrollY;
+  let lastMove = 0;
+
+  function tick() {
+    const y = scrollY;
+    const p = Math.min(1, Math.max(0, y / maxScroll));
+    const span = innerWidth - PAD * 2 - runnerW;
+    const x = PAD + p * span;
+    runner.style.transform = "translateX(" + x.toFixed(1) + "px)";
+
+    const v = Math.abs(y - lastY);
+    lastY = y;
+    if (v > 0.5) lastMove = performance.now();
+    const running = !reduced && (v > 0.5 || performance.now() - lastMove < 260);
+    trace.classList.toggle("is-running", running);
+    if (running && v > 0.5) {
+      const dur = Math.max(150, Math.min(430, 460 - v * 8));
+      trace.style.setProperty("--pb-cadence", dur + "ms");
+    }
+
+    nodes.forEach((n) => {
+      const nx = (parseFloat(n.style.left) / 100) * innerWidth;
+      n.classList.toggle("is-passed", x >= nx - 4);
+    });
+
+    let active = -1;
+    targets.forEach((el, i) => {
+      if (el && el.offsetTop <= y + innerHeight * 0.45) active = i;
+    });
+    nodes.forEach((n, i) => n.classList.toggle("is-active", i === active));
+  }
+
+  function loop() { tick(); requestAnimationFrame(loop); }
+
+  /* Клавиатурная ловушка pinned-акта (verify.md): фокус на CTA в колофоне
+     должен останавливать акт на прогрессе, где cue ссылки уже открыт. */
+  const cta = document.querySelector(".pb-cta");
+  if (cta) {
+    const act = document.getElementById("colophon");
+    cta.addEventListener("focus", () => {
+      const travel = Math.max(act.offsetHeight - innerHeight, 1);
+      const target = act.offsetTop + travel * 0.3;
+      if (Math.abs(scrollY - target) > 4) scrollTo({ top: target, behavior: "instant" });
+    });
+  }
+
+  layout();
+  addEventListener("resize", layout);
+  addEventListener("load", () => { layout(); });
+  requestAnimationFrame(loop);
+  setTimeout(layout, 1200);
+})();
+</script>
+</body>
+</html>

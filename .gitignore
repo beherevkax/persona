@@ -1,0 +1,4 @@
+# scrollcraft: проверки и зависимости не версионируются
+scrollcraft/**/node_modules/
+scrollcraft/builds/*/lab/
+.superpowers/
